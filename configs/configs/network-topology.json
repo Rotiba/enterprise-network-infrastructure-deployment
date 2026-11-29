@@ -1,0 +1,227 @@
+{
+  "project": {
+    "name": "Enterprise Network Infrastructure Deployment",
+    "organisation": "Heritage Worldwide Synergy Ltd",
+    "engineer": "Rotiba Oluwafemi David",
+    "country": "Nigeria",
+    "architecture": "Collapsed Core",
+    "environment": "Enterprise LAN",
+    "configuration_type": "Reconstructed Reference Design",
+    "version": "1.0"
+  },
+  "firewall": {
+    "hostname": "FW-01",
+    "vendor": "Sophos",
+    "role": "Internet Gateway and Network Security",
+    "lan_interface": {
+      "ip_address": "10.255.255.1",
+      "prefix_length": 30
+    },
+    "wan": {
+      "primary_isp": "ISP-01",
+      "secondary_isp": "ISP-02",
+      "failover": true,
+      "load_balancing": true,
+      "health_monitoring": true
+    },
+    "security": {
+      "source_nat": true,
+      "intrusion_prevention": true,
+      "logging": true,
+      "restrict_management_access": true
+    },
+    "static_routes": [
+      {
+        "destination": "192.168.10.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.20.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.30.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.40.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.50.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.60.0/24",
+        "next_hop": "10.255.255.2"
+      },
+      {
+        "destination": "192.168.99.0/24",
+        "next_hop": "10.255.255.2"
+      }
+    ]
+  },
+  "core_switch": {
+    "hostname": "CORE-SW-01",
+    "vendor": "Cisco",
+    "role": "Layer 3 Core Switch",
+    "management_ip": "192.168.99.1",
+    "ip_routing": true,
+    "spanning_tree": {
+      "mode": "rapid-pvst",
+      "root_bridge": true
+    },
+    "default_route": {
+      "destination": "0.0.0.0/0",
+      "next_hop": "10.255.255.1"
+    },
+    "interfaces": [
+      {
+        "name": "GigabitEthernet1/0/1",
+        "description": "UPLINK-TO-SOPHOS",
+        "mode": "routed",
+        "ip_address": "10.255.255.2/30"
+      },
+      {
+        "name": "GigabitEthernet1/0/2",
+        "description": "TRUNK-TO-ACCESS-SW-01",
+        "mode": "trunk",
+        "native_vlan": 999,
+        "allowed_vlans": [10, 99, 999]
+      },
+      {
+        "name": "GigabitEthernet1/0/3",
+        "description": "TRUNK-TO-ACCESS-SW-02",
+        "mode": "trunk",
+        "native_vlan": 999,
+        "allowed_vlans": [20, 99, 999]
+      },
+      {
+        "name": "GigabitEthernet1/0/4",
+        "description": "TRUNK-TO-ACCESS-SW-03",
+        "mode": "trunk",
+        "native_vlan": 999,
+        "allowed_vlans": [30, 99, 999]
+      },
+      {
+        "name": "GigabitEthernet1/0/5",
+        "description": "TRUNK-TO-ACCESS-SW-04",
+        "mode": "trunk",
+        "native_vlan": 999,
+        "allowed_vlans": [40, 50, 60, 99, 999]
+      }
+    ]
+  },
+  "vlans": [
+    {
+      "id": 10,
+      "name": "STAFF",
+      "subnet": "192.168.10.0/24",
+      "gateway": "192.168.10.1",
+      "dhcp": true
+    },
+    {
+      "id": 20,
+      "name": "ADMINISTRATION",
+      "subnet": "192.168.20.0/24",
+      "gateway": "192.168.20.1",
+      "dhcp": true
+    },
+    {
+      "id": 30,
+      "name": "SERVERS",
+      "subnet": "192.168.30.0/24",
+      "gateway": "192.168.30.1",
+      "dhcp": false
+    },
+    {
+      "id": 40,
+      "name": "CCTV",
+      "subnet": "192.168.40.0/24",
+      "gateway": "192.168.40.1",
+      "dhcp": false
+    },
+    {
+      "id": 50,
+      "name": "CORPORATE-WIFI",
+      "subnet": "192.168.50.0/24",
+      "gateway": "192.168.50.1",
+      "dhcp": true
+    },
+    {
+      "id": 60,
+      "name": "GUEST-WIFI",
+      "subnet": "192.168.60.0/24",
+      "gateway": "192.168.60.1",
+      "dhcp": true
+    },
+    {
+      "id": 99,
+      "name": "MANAGEMENT",
+      "subnet": "192.168.99.0/24",
+      "gateway": "192.168.99.1",
+      "dhcp": false
+    },
+    {
+      "id": 999,
+      "name": "UNUSED-NATIVE",
+      "subnet": null,
+      "gateway": null,
+      "dhcp": false
+    }
+  ],
+  "access_switches": [
+    {
+      "hostname": "ACCESS-SW-01",
+      "vendor": "Cisco",
+      "management_ip": "192.168.99.11",
+      "default_gateway": "192.168.99.1",
+      "department": "Staff",
+      "uplink": "GigabitEthernet0/1",
+      "allowed_vlans": [10, 99, 999]
+    },
+    {
+      "hostname": "ACCESS-SW-02",
+      "vendor": "Cisco",
+      "management_ip": "192.168.99.12",
+      "default_gateway": "192.168.99.1",
+      "department": "Administration",
+      "uplink": "GigabitEthernet0/1",
+      "allowed_vlans": [20, 99, 999]
+    },
+    {
+      "hostname": "ACCESS-SW-03",
+      "vendor": "Cisco",
+      "management_ip": "192.168.99.13",
+      "default_gateway": "192.168.99.1",
+      "department": "Servers",
+      "uplink": "GigabitEthernet0/1",
+      "allowed_vlans": [30, 99, 999]
+    },
+    {
+      "hostname": "ACCESS-SW-04",
+      "vendor": "Cisco",
+      "management_ip": "192.168.99.14",
+      "default_gateway": "192.168.99.1",
+      "department": "CCTV and Wireless",
+      "uplink": "GigabitEthernet0/1",
+      "allowed_vlans": [40, 50, 60, 99, 999]
+    }
+  ],
+  "security_requirements": {
+    "ssh_management": true,
+    "telnet_disabled": true,
+    "bpdu_guard": true,
+    "unused_ports_shutdown": true,
+    "guest_network_isolation": true,
+    "cctv_network_isolation": true,
+    "inter_vlan_acl": true,
+    "configuration_backup": true
+  },
+  "validation": {
+    "production_configuration": false,
+    "lab_tested": false,
+    "status": "Reference design pending validation"
+  }
+}
+Enterprise network topology and device configuration in JSON
